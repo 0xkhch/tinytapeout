@@ -10,8 +10,6 @@ ENTITY player IS
         pixl_bus_width: INTEGER := 3;
     );
     PORT ( 
-            tile_coord_x : IN STD_LOGIC_VECTOR(INTEGER(CEIL(LOG2(REAL(tile_count_x)))) - 1 DOWNTO 0);
-            tile_coord_y : IN STD_LOGIC_VECTOR(INTEGER(CEIL(LOG2(REAL(tile_count_y)))) - 1 DOWNTO 0);
             pixl_coord_x : IN STD_LOGIC_VECTOR(pixl_bus_width - 1 DOWNTO 0);
             pixl_coord_y : IN STD_LOGIC_VECTOR(pixl_bus_width - 1 DOWNTO 0);
             move_l: IN STD_LOGIC;
