@@ -5,10 +5,9 @@ USE IEEE.MATH_REAL.ALL;
 
 ENTITY enemy_manager IS
     GENERIC (
-    GENERIC (
         tile_count_x: INTEGER;
         tile_count_y: INTEGER;
-        pixl_bus_width: INTEGER := 3;
+        pixl_bus_width: INTEGER := 3
     );
     PORT ( 
             pixl_coord_x : IN STD_LOGIC_VECTOR(pixl_bus_width - 1 DOWNTO 0);
@@ -24,7 +23,7 @@ ENTITY enemy_manager IS
             rst: IN STD_LOGIC;
 
             enemy_sprite: OUT STD_LOGIC;
-            player_win: OUT STD_LOGIC;
+            player_win: OUT STD_LOGIC
     );
 END enemy_manager;
 

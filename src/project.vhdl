@@ -1,6 +1,7 @@
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
+use work.types.all;
 
 entity tt_um_example is
     port (
@@ -28,12 +29,27 @@ architecture Behavioral of tt_um_example is
             vpos : out unsigned(9 downto 0)
         );
     end component;
+
+    component bullet_controller is
+        generic (
+            en_bullet_count : integer := 1;
+            pl_bullet_count : integer := 1
+        );
+        port (
+            clk : in std_logic;
+            rst_n : in std_logic;
+            en_bullets_out : out bullet_array_t(0 to en_bullet_count - 1);
+            pl_bullets_out : out bullet_array_t(0 to pl_bullet_count - 1)
+        );
+    end component;
+    
     signal hsync, vsync : std_logic;
     signal r, g, b : std_logic_vector(1 downto 0);
     signal tile_x : unsigned(4 downto 0);
     signal tile_y : unsigned(3 downto 0);
     signal hpos, vpos : unsigned(9 downto 0);
 begin
+
     display : vga port map(
         clk => clk,
         rst_n => rst_n,

@@ -7,7 +7,7 @@ ENTITY player IS
     GENERIC (
         tile_count_x: INTEGER;
         tile_count_y: INTEGER;
-        pixl_bus_width: INTEGER := 3;
+        pixl_bus_width: INTEGER := 3
     );
     PORT ( 
             pixl_coord_x : IN STD_LOGIC_VECTOR(pixl_bus_width - 1 DOWNTO 0);
@@ -18,7 +18,7 @@ ENTITY player IS
             rst: IN STD_LOGIC;
 
             player_x: OUT STD_LOGIC_VECTOR(INTEGER(CEIL(LOG2(REAL(tile_count_x + 1)))) - 1 DOWNTO 0);
-            player_sprite: OUT STD_LOGIC;
+            player_sprite: OUT STD_LOGIC
     );
 END player;
 
@@ -52,7 +52,7 @@ BEGIN
         END IF;
     END PROCESS;
 
-    player_x = STD_LOGIC_VECTOR(TO_UNSIGNED(player_x_pos, player_x'LENGTH));
+    player_x <= STD_LOGIC_VECTOR(TO_UNSIGNED(player_x_pos, player_x'LENGTH));
 
     sprite_index <= pixl_coord_y & pixl_coord_x;
     WITH sprite_index SELECT player_sprite <=

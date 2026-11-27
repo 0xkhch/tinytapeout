@@ -4,21 +4,21 @@ USE IEEE.NUMERIC_STD.ALL;
 
 ENTITY enemy_sprite_generator IS
     GENERIC (
-        pixl_bus_width: INTEGER := 3;
+        pixl_bus_width: INTEGER := 3
     );
     PORT ( 
             pixl_coord_x : IN STD_LOGIC_VECTOR(pixl_bus_width - 1 DOWNTO 0);
             pixl_coord_y : IN STD_LOGIC_VECTOR(pixl_bus_width - 1 DOWNTO 0);
 
-            enemy_sprite: OUT STD_LOGIC;
+            enemy_sprite: OUT STD_LOGIC
     );
-END enemy;
+END enemy_sprite_generator;
 
-ARCHITECTURE behavioral OF enemy IS
+ARCHITECTURE behavioral OF enemy_sprite_generator IS
 SIGNAL sprite_index: STD_LOGIC_VECTOR(2 * pixl_bus_width - 1 DOWNTO 0);
 SIGNAL sprite_color: STD_LOGIC;
 BEGIN
-    sprite_index <= tile_coord_y & tile_coord_x;
+    sprite_index <= pixl_coord_y & pixl_coord_x;
     WITH sprite_index SELECT sprite_color <=
         '0' WHEN "000000",
         '1' WHEN "000001",

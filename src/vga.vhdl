@@ -41,8 +41,6 @@ begin
     end process;
     tile_x <= hpos_int(9 downto 5);
     tile_y <= vpos_int(9 downto 6);
-    hsync <= '0' when hpos_int < 96 else
-             '1';
-    vsync <= '0' when vpos_int < 2 else
-             '1';
+    hsync <= '0' when hpos_int < 96 else '1';
+    vsync <= '0' when vpos_int < 2 else '1';
 end Behavioral;
