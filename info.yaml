@@ -1,7 +1,7 @@
 # Tiny Tapeout project information
 project:
-  title:        "tinytapeout"      # Project title
-  author:       "khaled"      # Your name
+  title:        "Tiny space invaders"      # Project title
+  author:       "Leonel and Khaled"      # Your name
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "initial"      # One line description of what your project does
   language:     "VHDL"  # other examples include Verilog, SystemVerilog, Amaranth, etc
@@ -11,7 +11,7 @@ project:
   tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 3x4 or 4x4
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_0xkhch_invaders"
+  top_module:  "tt_um_Leonel_Khaled_invaders"
 
   # List your project's source files here.
   # Source files must be in ./src and you must list each source file separately, one per line.
@@ -32,9 +32,9 @@ project:
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
+  ui[0]: "B"
+  ui[1]: "A"
+  ui[2]: "S"
   ui[3]: ""
   ui[4]: ""
   ui[5]: ""
@@ -42,14 +42,14 @@ pinout:
   ui[7]: ""
 
   # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
+  uo[0]: "hsync"
+  uo[1]: "b0"
+  uo[2]: "g0"
+  uo[3]: "r0"
+  uo[4]: "vsync"
+  uo[5]: "b1"
+  uo[6]: "g1"
+  uo[7]: "r1"
 
   # Bidirectional pins
   uio[0]: ""

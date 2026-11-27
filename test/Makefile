@@ -5,7 +5,7 @@
 SOURCE_FILES = types.vhdl project.vhdl vga.vhdl player.vhdl enemy_sprite_generator.vhdl enemy_manager.vhdl bullet_controller.vhdl
 
 # Toplevel name of your VHDL project
-COCOTB_TOPLEVEL = tt_um_example
+COCOTB_TOPLEVEL = tt_um_Leonel_Khaled_invaders
 
 # Common
 WAVES ?= 1

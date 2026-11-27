@@ -3,7 +3,7 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 use work.types.all;
 
-entity tt_um_0xkhch_invaders is
+entity tt_um_Leonel_Khaled_invaders is
     port (
         ui_in : in std_logic_vector(7 downto 0);
         uo_out : out std_logic_vector(7 downto 0);
@@ -14,9 +14,9 @@ entity tt_um_0xkhch_invaders is
         clk : in std_logic;
         rst_n : in std_logic
     );
-end tt_um_0xkhch_invaders;
+end tt_um_Leonel_Khaled_invaders;
 
-architecture Behavioral of tt_um_0xkhch_invaders is
+architecture Behavioral of tt_um_Leonel_Khaled_invaders is
     component vga is
         port (
             clk : in std_logic;
