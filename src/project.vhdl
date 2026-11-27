@@ -5,14 +5,14 @@ use work.types.all;
 
 entity tt_um_example is
     port (
-        ui_in   : in  std_logic_vector(7 downto 0);
-        uo_out  : out std_logic_vector(7 downto 0);
-        uio_in  : in  std_logic_vector(7 downto 0);
+        ui_in : in std_logic_vector(7 downto 0);
+        uo_out : out std_logic_vector(7 downto 0);
+        uio_in : in std_logic_vector(7 downto 0);
         uio_out : out std_logic_vector(7 downto 0);
-        uio_oe  : out std_logic_vector(7 downto 0);
-        ena     : in  std_logic;
-        clk     : in  std_logic;
-        rst_n   : in  std_logic
+        uio_oe : out std_logic_vector(7 downto 0);
+        ena : in std_logic;
+        clk : in std_logic;
+        rst_n : in std_logic
     );
 end tt_um_example;
 
@@ -31,10 +31,6 @@ architecture Behavioral of tt_um_example is
     end component;
 
     component bullet_controller is
-        generic (
-            en_bullet_count : integer := 1;
-            pl_bullet_count : integer := 1
-        );
         port (
             clk : in std_logic;
             rst_n : in std_logic;
@@ -42,13 +38,22 @@ architecture Behavioral of tt_um_example is
             pl_bullets_out : out bullet_array_t(0 to pl_bullet_count - 1)
         );
     end component;
-    
+
     signal hsync, vsync : std_logic;
     signal r, g, b : std_logic_vector(1 downto 0);
     signal tile_x : unsigned(4 downto 0);
     signal tile_y : unsigned(3 downto 0);
     signal hpos, vpos : unsigned(9 downto 0);
+
+    signal en_bullets : bullet_array_t(0 to en_bullet_count - 1);
+    signal pl_bullets : bullet_array_t(0 to pl_bullet_count - 1);
 begin
+    bullets : bullet_controller port map(
+        clk => clk,
+        rst_n => rst_n,
+        en_bullets_out => en_bullets,
+        pl_bullets_out => pl_bullets
+    );
 
     display : vga port map(
         clk => clk,

@@ -9,4 +9,6 @@ package types is
         active : std_logic;
     end record;
     type bullet_array_t is array (natural range <>) of bullet_t;
+    signal en_bullet_count : integer := 1;
+    signal pl_bullet_count : integer := 1;
 end package types;

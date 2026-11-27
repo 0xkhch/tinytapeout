@@ -4,10 +4,6 @@ use ieee.numeric_std.all;
 use work.types.all;
 
 entity bullet_controller is
-    generic (
-        en_bullet_count : integer := 1;
-        pl_bullet_count : integer := 1
-    );
     port (
         clk : in std_logic;
         rst_n : in std_logic;
@@ -32,7 +28,7 @@ begin
         end if;
     end process;
 
-    bullet_tick <= '1' when cnt = '0' else '0';
+    bullet_tick <= '1' when cnt = 0 else '0';
 
     process (clk, rst_n)
     begin
