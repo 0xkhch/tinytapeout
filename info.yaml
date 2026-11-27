@@ -20,13 +20,13 @@ project:
   # WARNING: VHDL support in Tiny Tapeout is experimental. The template may get changes during
   #          the shuttle and VHDL support may be dropped for future shuttles if we see low usage.
   source_files:
-    - "project.vhdl"
-    - "types.vhdl"
-    - "bullet_controller.vhdl"
-    - "player.vhdl"
-    - "vga.vhdl"
-    - "enemy_sprite_generator.vhdl"
-    - "enemy_manager.vhdl"
+  - "types.vhdl" 
+  - "project.vhdl" 
+  - "vga.vhdl" 
+  - "player.vhdl" 
+  - "enemy_sprite_generator.vhdl" 
+  - "enemy_manager.vhdl" 
+  - "bullet_controller.vhdl"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).

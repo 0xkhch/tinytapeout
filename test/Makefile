@@ -2,7 +2,7 @@
 # See https://docs.cocotb.org/en/stable/quickstart.html for more info
 
 # List your source files here:
-SOURCE_FILES = project.vhdl vga.vhdl player.vhdl enemy_sprite_generator.vhdl enemy_manager.vhdl bullet_controller.vhdl types.vhdl
+SOURCE_FILES = types.vhdl project.vhdl vga.vhdl player.vhdl enemy_sprite_generator.vhdl enemy_manager.vhdl bullet_controller.vhdl
 
 # Toplevel name of your VHDL project
 COCOTB_TOPLEVEL = tt_um_example
