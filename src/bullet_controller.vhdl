@@ -7,6 +7,8 @@ entity bullet_controller is
     port (
         clk : in std_logic;
         rst_n : in std_logic;
+        shoot : in std_logic;
+        pl_x : in unsigned(4 downto 0);
         en_bullets_out : out bullet_array_t(0 to en_bullet_count - 1);
         pl_bullets_out : out bullet_array_t(0 to pl_bullet_count - 1)
     );
@@ -28,7 +30,8 @@ begin
         end if;
     end process;
 
-    bullet_tick <= '1' when cnt = 0 else '0';
+    bullet_tick <= '1' when cnt = 0 else
+                   '0';
 
     process (clk, rst_n)
     begin
@@ -50,21 +53,35 @@ begin
                 for i in 0 to en_bullet_count - 1 loop
                     if en_bullets(i).active = '1' then
                         en_bullets(i).y <= en_bullets(i).y + 1;
+                        if en_bullets(i).y > 20 then
+                            en_bullets(i).active <= '0';
+                        end if;
                     end if;
                 end loop;
 
                 for i in 0 to pl_bullet_count - 1 loop
                     if pl_bullets(i).active = '1' then
-                        pl_bullets(i).y <= pl_bullets(i).y - 1;
+                        if pl_bullets(i).y = 0 then
+                            pl_bullets(i).active <= '0';
+                        else
+                            pl_bullets(i).y <= pl_bullets(i).y - 1;
+                        end if;
+                    end if;
+                end loop;
+            end if;
+
+            if shoot = '1' then
+                for i in 0 to pl_bullet_count - 1 loop
+                    if pl_bullets(i).active = '0' then
+                        pl_bullets(i).y <= to_unsigned(12, 6); -- not sure where to put it
+                        pl_bullets(i).x <= pl_x;
+                        pl_bullets(i).active <= '1';
+                        exit;
                     end if;
                 end loop;
             end if;
         end if;
-
-        -- need to set bullet active somehow.
     end process;
-
     en_bullets_out <= en_bullets;
     pl_bullets_out <= pl_bullets;
-
 end Behavioral;

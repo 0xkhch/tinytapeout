@@ -34,6 +34,8 @@ architecture Behavioral of tt_um_example is
         port (
             clk : in std_logic;
             rst_n : in std_logic;
+            shoot : in std_logic;
+            pl_x : in unsigned(4 downto 0);
             en_bullets_out : out bullet_array_t(0 to en_bullet_count - 1);
             pl_bullets_out : out bullet_array_t(0 to pl_bullet_count - 1)
         );
@@ -51,6 +53,8 @@ begin
     bullets : bullet_controller port map(
         clk => clk,
         rst_n => rst_n,
+        shoot => ui_in(2),
+        pl_x => to_unsigned(10, 5),
         en_bullets_out => en_bullets,
         pl_bullets_out => pl_bullets
     );
